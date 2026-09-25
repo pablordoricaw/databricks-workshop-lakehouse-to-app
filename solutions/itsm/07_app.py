@@ -273,15 +273,25 @@ print(f"""# Plug these per-participant values into the Apps UI:
 #   Lakebase project : {project_id}                (resource: Database, Can connect and create)
 #   SERVING_TABLE    : {serving_table}
 #   Deploy source    : the app/ folder in your cloned workshop repo
-
-# After the first deploy, grant the app's service principal read access to the
-# synced table. Do it in the UI: app switcher → Lakebase Postgres → your project →
-# SQL Editor (as a Lakebase superuser). The synced table lands in Postgres schema
-# "{config.schema}" (= your UC schema):
-#   GRANT USAGE ON SCHEMA "{config.schema}" TO "<app_sp_client_id>";
-#   GRANT SELECT ON ALL TABLES IN SCHEMA "{config.schema}" TO "<app_sp_client_id>";
-# Find <app_sp_client_id> on the app's Authorization tab (it is also the app's PGUSER).
 """)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Grant the app read access (after the first deploy)
+# MAGIC
+# MAGIC After the first deploy, grant the app's service principal read access to the
+# MAGIC synced table. In the UI, open **app switcher → Lakebase Postgres → your project
+# MAGIC → SQL Editor** as a Lakebase superuser. The synced table lands in the Postgres
+# MAGIC schema equal to your UC schema, written below as `<your_schema>`.
+# MAGIC
+# MAGIC Find `<app_sp_client_id>` on the app's **Authorization** tab (it is also the
+# MAGIC app's `PGUSER`). Substitute both placeholders, then run:
+# MAGIC
+# MAGIC ```sql
+# MAGIC GRANT USAGE ON SCHEMA "<your_schema>" TO "<app_sp_client_id>";
+# MAGIC GRANT SELECT ON ALL TABLES IN SCHEMA "<your_schema>" TO "<app_sp_client_id>";
+# MAGIC ```
 
 # COMMAND ----------
 

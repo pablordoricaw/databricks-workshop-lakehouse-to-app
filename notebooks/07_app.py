@@ -306,14 +306,15 @@ print(f"Gold source     : {gold_serving}   (primary key: {', '.join(primary_key)
 # MAGIC    workshop repo**, then **Deploy**. It builds and starts on its own.
 # MAGIC 4. **Grant read access**: the wired database resource lets the app's service
 # MAGIC    principal connect, but not read. **After the first deploy**, open **Lakebase
-# MAGIC    Postgres → your project → SQL Editor** (as a Lakebase superuser) and grant it
-# MAGIC    `SELECT`:
+# MAGIC    Postgres → your project → SQL Editor** (as a Lakebase superuser) to grant it
+# MAGIC    `SELECT`. Find `<app_sp_client_id>` on the app's **Authorization** tab (also
+# MAGIC    its `PGUSER`). The schema below, `<your_schema>`, is your UC schema.
+# MAGIC    Substitute both placeholders, then run:
 # MAGIC    ```sql
 # MAGIC    GRANT USAGE ON SCHEMA "<your_schema>" TO "<app_sp_client_id>";
 # MAGIC    GRANT SELECT ON ALL TABLES IN SCHEMA "<your_schema>" TO "<app_sp_client_id>";
 # MAGIC    ```
-# MAGIC    Find `<app_sp_client_id>` on the app's **Authorization** tab (also its
-# MAGIC    `PGUSER`). Full solution: `solutions/<domain>/07_app.py`.
+# MAGIC    Full solution: `solutions/<domain>/07_app.py`.
 
 # COMMAND ----------
 
