@@ -13,7 +13,7 @@ def test_quote_identifier_wraps_in_backticks():
 
 
 def test_quote_identifier_allows_hyphens_and_reserved_words():
-    assert quote_identifier("stryker-finance") == "`stryker-finance`"
+    assert quote_identifier("team-finance") == "`team-finance`"
     assert quote_identifier("select") == "`select`"
 
 
@@ -33,7 +33,7 @@ def test_fully_qualified_requires_a_part():
 def test_matches_check_context_quoting():
     # The framework foundation (CheckContext.fully_qualified) and this module must
     # produce byte-identical output, or SQL built in different places would drift.
-    ctx = CheckContext(catalog="stryker-finance", schema="select")
-    assert fully_qualified("stryker-finance", "select", "my table") == ctx.fully_qualified(
+    ctx = CheckContext(catalog="team-finance", schema="select")
+    assert fully_qualified("team-finance", "select", "my table") == ctx.fully_qualified(
         "my table"
     )

@@ -27,7 +27,7 @@
 #   databricks bundle validate --strict            # from this directory
 
 bundle:
-  name: stryker-workshop-pipeline
+  name: databricks-workshop-pipeline
 
 include:
   - resources/*.yml
@@ -50,7 +50,7 @@ variables:
       Workspace path of your cloned workshop Git folder's notebooks/ directory.
       Absolute workspace path so the job reuses the notebooks already in your
       workspace rather than a bundled copy.
-    default: /Workspace/Users/${workspace.current_user.userName}/stryker-cr-workshop/notebooks
+    default: /Workspace/Users/${workspace.current_user.userName}/databricks-workshop-lakehouse-to-app/notebooks
 
 targets:
   dev:

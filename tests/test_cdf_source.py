@@ -1,4 +1,4 @@
-"""Tests for workshop.cdf_source — pure logic, off-platform.
+"""Pure-logic, off-platform tests for workshop.cdf_source.
 
 Unit tests for mode selection and CDC row shaping logic, which are pure Python
 and unit-testable without Spark or live workspace access.
@@ -140,6 +140,6 @@ def test_as_fq_table_already_qualified():
 def test_as_fq_table_cdf_discovered_format():
     """CdfStatus.uc_table (already fully-qualified) is returned unchanged."""
     # Simulate what CDF discovery returns
-    discovered = "stryker_workshop.default.lb_scan_findings_history"
+    discovered = "team_catalog.default.lb_scan_findings_history"
     result = _as_fq_table(discovered, "my_catalog", "my_schema")
-    assert result == "stryker_workshop.default.lb_scan_findings_history"
+    assert result == "team_catalog.default.lb_scan_findings_history"

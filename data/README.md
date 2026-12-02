@@ -1,11 +1,11 @@
 # data/
 
 Committed synthetic data, one subtree per domain. Everything here is generated
-and fake; there is no real Stryker data anywhere in this repo.
+and fake; there is no real company data anywhere in this repo.
 
 ```
 data/
-├── finance/    # Orthopedics finance: invoice / PO / sales contract / quarterly statement / Other
+├── finance/    # Medical-device finance: invoice / PO / sales contract / quarterly statement / Other
 ├── security/   # Infra security: vuln scan / CVE advisory / pentest / cloud-posture / Other
 └── itsm/       # IT-Ops: incident / RCA / change request / KB article / Other
 ```

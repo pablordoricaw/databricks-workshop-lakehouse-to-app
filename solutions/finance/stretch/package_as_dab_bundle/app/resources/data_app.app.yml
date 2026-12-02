@@ -13,5 +13,5 @@ resources:
   apps:
     data_app:
       name: ${var.app_name}
-      description: "Stryker workshop data app — wired to a Genie agent and a Lakebase-synced gold table."
+      description: "Workshop data app, wired to a Genie agent and a Lakebase-synced gold table."
       source_code_path: ${var.app_source_path}

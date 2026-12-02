@@ -26,7 +26,7 @@
 # runbook in ../README.md.
 #
 # Namespace-aware: `app_name` defaults to a placeholder; pass your identity-derived
-# app name (the value 07_app prints, e.g. stryker-finance-<you>-<digest>) with
+# app name (the value 07_app prints, e.g. workshop-finance-<you>-<digest>) with
 # `--var app_name=...`. The `07_app` checkpoint asserts THIS exact name, so no
 # `mode: development` (its name-prefixing would break that match).
 #
@@ -34,15 +34,15 @@
 #   databricks bundle validate --strict            # from this directory
 
 bundle:
-  name: stryker-workshop-app
+  name: databricks-workshop-app
 
 include:
   - resources/*.yml
 
 variables:
   app_name:
-    description: Your per-participant app name (pass --var app_name=stryker-<domain>-<you>).
-    default: stryker-finance-app
+    description: Your per-participant app name (pass --var app_name=workshop-<domain>-<you>).
+    default: workshop-finance-app
   app_source_path:
     description: >-
       Local path (relative to resources/) to the app source this bundle deploys.

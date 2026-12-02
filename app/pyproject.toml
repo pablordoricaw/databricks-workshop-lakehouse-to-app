@@ -9,9 +9,9 @@
 # declared here, including streamlit and pandas (which the pip runtime would
 # otherwise pre-install). Regenerate the lock after editing: `cd app && uv lock`.
 [project]
-name = "stryker-workshop-app"
+name = "databricks-workshop-app"
 version = "0.1.0"
-description = "The provided Stryker workshop data app (Streamlit): Genie agent + Lakebase synced serving table."
+description = "The provided workshop data app (Streamlit): Genie agent + Lakebase synced serving table."
 requires-python = ">=3.11"
 dependencies = [
     "streamlit>=1.38,<2",

@@ -14,8 +14,8 @@ def test_fully_qualified_quotes_each_component():
 
 def test_fully_qualified_handles_hyphens_and_reserved_words():
     # Hyphens, spaces, and reserved words are all legal Unity Catalog names.
-    ctx = CheckContext(catalog="stryker-finance", schema="select")
-    assert ctx.fully_qualified("my table") == "`stryker-finance`.`select`.`my table`"
+    ctx = CheckContext(catalog="team-finance", schema="select")
+    assert ctx.fully_qualified("my table") == "`team-finance`.`select`.`my table`"
 
 
 def test_fully_qualified_escapes_embedded_backticks():

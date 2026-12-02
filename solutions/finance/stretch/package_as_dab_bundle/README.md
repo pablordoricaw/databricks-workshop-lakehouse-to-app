@@ -110,14 +110,14 @@ are just `app`.)
 # Values your notebooks printed (identity-derived; see 00_setup / 07_app):
 CATALOG=your_existing_catalog          # provisioned by 00_setup; NOT created here
 SCHEMA=workshop_you
-APPNAME=stryker-finance-you-digest
+APPNAME=workshop-finance-you-digest
 PROFILE=your-profile                   # then pass --profile "$PROFILE"
 
 # 1) Pipeline: deploy, then run to (re)build bronze->silver->gold->metadata->metric views.
 cd pipeline
 databricks bundle validate --strict --profile "$PROFILE"
 databricks bundle deploy --var catalog="$CATALOG" --var schema="$SCHEMA" \
-  --var notebooks_root=/Workspace/Users/you/stryker-cr-workshop/notebooks --profile "$PROFILE"
+  --var notebooks_root=/Workspace/Users/you/databricks-workshop-lakehouse-to-app/notebooks --profile "$PROFILE"
 databricks bundle run medallion_build --profile "$PROFILE"
 
 # (create the Genie agent [06] and Lakebase synced table [07] out-of-band if you

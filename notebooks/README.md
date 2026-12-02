@@ -21,7 +21,7 @@ The participant setup notebook that starts every workshop:
 After your domain is chosen, it also **installs the Genie Code hint ladder**:
 
 - Reads [`../docs/genie/.assistant_instructions.md`](../docs/genie/.assistant_instructions.md), fills in your repo root and domain.
-- Injects the result (wrapped in `STRYKER-WORKSHOP` sentinels) into your personal `~/.assistant_instructions.md`, which Genie Code auto-loads each session.
+- Injects the result (wrapped in `DATABRICKS-WORKSHOP` sentinels) into your personal `~/.assistant_instructions.md`, which Genie Code auto-loads each session.
 - Preserves any personal instructions of your own and is idempotent on re-run.
 - The injection/merge/strip logic is the pure-Python `workshop.genie_instructions` module (unit-tested in [`../tests/test_genie_instructions.py`](../tests/test_genie_instructions.py)).
 
@@ -117,6 +117,6 @@ Both are additive and ungraded. Their gated solutions are under `solutions/<doma
 
 Optional end-of-workshop cleanup:
 
-- Strips the `STRYKER-WORKSHOP` block that `00_setup` injected from your personal `~/.assistant_instructions.md`, leaving any instructions of your own untouched.
+- Strips the `DATABRICKS-WORKSHOP` block that `00_setup` injected from your personal `~/.assistant_instructions.md`, leaving any instructions of your own untouched.
 - Safe no-op if there's no block.
 - Does **not** touch your catalog data; drop the workshop schema separately if you want to reclaim that.
