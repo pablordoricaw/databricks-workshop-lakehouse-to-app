@@ -28,7 +28,7 @@ from workshop.genie_instructions import (
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(workshop.__file__)))
 SOURCE_PATH = os.path.join("docs", "genie", ".assistant_instructions.md")
-MAINTAINER_MARKER = "stryker-workshop:participant-hint-ladder"
+MAINTAINER_MARKER = "databricks-workshop:participant-hint-ladder"
 
 
 def _source() -> str:
@@ -40,7 +40,7 @@ def _source() -> str:
 # build_injection_block
 # --------------------------------------------------------------------------- #
 def test_build_strips_maintainer_comment_and_wraps_in_sentinels() -> None:
-    block = build_injection_block(_source(), "/Workspace/Repos/me/stryker", "finance")
+    block = build_injection_block(_source(), "/Workspace/Repos/me/workshop", "finance")
 
     # Sentinel-wrapped, exactly once each, START before END.
     assert block.startswith(SENTINEL_START + "\n")
@@ -56,7 +56,7 @@ def test_build_strips_maintainer_comment_and_wraps_in_sentinels() -> None:
 
     # Header + resolved repo root + domain are prepended.
     assert HINTS_HEADER in block
-    assert "Workshop repo root: /Workspace/Repos/me/stryker" in block
+    assert "Workshop repo root: /Workspace/Repos/me/workshop" in block
     assert "My domain: finance" in block
 
     # The ladder body survives, including its in-body anchors and rungs.
@@ -172,7 +172,7 @@ def test_strip_removes_only_the_block_preserving_surrounding_content() -> None:
 
     assert SENTINEL_START not in stripped
     assert SENTINEL_END not in stripped
-    assert "Stryker Workshop" not in stripped
+    assert "Databricks Workshop" not in stripped
     assert "keep top" in stripped
     assert "keep bottom" in stripped
 

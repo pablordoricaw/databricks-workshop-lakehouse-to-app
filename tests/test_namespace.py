@@ -30,8 +30,8 @@ from workshop.namespace import (
 # included to exercise the collision-resistant digest.
 IDENTITIES = [
     "ada@example.com",
-    "ada.lovelace@stryker.com",
-    "Ada.Lovelace@Stryker.COM",  # uppercase
+    "ada.lovelace@acme.example",
+    "Ada.Lovelace@Acme.EXAMPLE",  # uppercase
     "grace_hopper@navy.mil",
     "a.b@x.com",
     "a_b@x.com",  # collides with "a.b@x.com" on the slug alone
@@ -49,7 +49,7 @@ _DNS_NAME = re.compile(r"^[a-z0-9-]+$")
 
 
 def test_schema_has_common_prefix_and_is_sql_safe():
-    ns = namespace("Ada.Lovelace@stryker.com", domain="finance")
+    ns = namespace("Ada.Lovelace@acme.example", domain="finance")
     assert ns.schema.startswith(WORKSHOP_SCHEMA_PREFIX)
     assert _SQL_IDENTIFIER.match(ns.schema)
     # Readable slug preserved (lowercased, dots -> underscores) plus a digest.
@@ -57,7 +57,7 @@ def test_schema_has_common_prefix_and_is_sql_safe():
 
 
 def test_suffix_and_dns_suffix_forms():
-    ns = namespace("Ada.Lovelace@stryker.com", domain="finance")
+    ns = namespace("Ada.Lovelace@acme.example", domain="finance")
     assert _SQL_IDENTIFIER.match(ns.suffix)
     assert _DNS_NAME.match(ns.dns_suffix)
     # Same identity, same digest tail in both forms.
@@ -128,7 +128,7 @@ def test_derivation_is_stable(identity):
 
 
 def test_schema_matches_sanitize_identity_helper():
-    identity = "ada.lovelace@stryker.com"
+    identity = "ada.lovelace@acme.example"
     assert (
         namespace(identity, domain="finance").schema
         == WORKSHOP_SCHEMA_PREFIX + sanitize_identity(identity)
@@ -163,10 +163,10 @@ def test_synced_table_fqn_lives_in_callers_catalog_and_schema():
 
 
 def test_owner_and_owner_path():
-    ns = namespace("ada@stryker.com", domain="finance")
-    assert ns.owner == "ada@stryker.com"
-    assert ns.owner_path() == "/Workspace/Users/ada@stryker.com"
-    assert ns.owner_path(root="/Workspace/Shared") == "/Workspace/Shared/ada@stryker.com"
+    ns = namespace("ada@acme.example", domain="finance")
+    assert ns.owner == "ada@acme.example"
+    assert ns.owner_path() == "/Workspace/Users/ada@acme.example"
+    assert ns.owner_path(root="/Workspace/Shared") == "/Workspace/Shared/ada@acme.example"
 
 
 # --- length limits ----------------------------------------------------------

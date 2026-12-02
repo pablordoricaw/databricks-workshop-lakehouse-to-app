@@ -379,7 +379,7 @@ class SecurityPdf:
         self.variant = variant
         self.page = 0
         self.pdf.setTitle(title)
-        self.pdf.setAuthor("Synthetic Stryker Databricks Workshop")
+        self.pdf.setAuthor("Synthetic Databricks Workshop")
         self.new_page()
 
     def new_page(self) -> None:

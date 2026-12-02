@@ -132,7 +132,7 @@ benchmarks = [
 
 text_instructions = [
     "## PURPOSE",
-    "- Answer Finance questions about orthopedics sales revenue, margin, and commercial-agreement performance.",
+    "- Answer Finance questions about medical-device sales revenue, margin, and commercial-agreement performance.",
     "- Users are finance analysts, so assume fluency with revenue, margin, and contract terms.",
     "",
     "## DISAMBIGUATION",

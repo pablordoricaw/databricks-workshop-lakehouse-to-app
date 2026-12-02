@@ -59,7 +59,7 @@ ID_TO_MODULE_OVERRIDE = {"05_metrics": "05_metric_views"}
 
 # Sentinel that marks the participant file, and a stable slice of the maintainer
 # workflow that must never appear in the participant file.
-PARTICIPANT_SENTINEL = "stryker-workshop:participant-hint-ladder"
+PARTICIPANT_SENTINEL = "databricks-workshop:participant-hint-ladder"
 MAINTAINER_MARKER = "Repository Agent Workflow"
 
 

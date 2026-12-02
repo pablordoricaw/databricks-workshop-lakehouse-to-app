@@ -7,7 +7,7 @@
 # MAGIC auto-loads each session. Run this notebook when you're done with the
 # MAGIC workshop to take it back out.
 # MAGIC
-# MAGIC It is **surgical**: it removes **only** the `STRYKER-WORKSHOP` block that
+# MAGIC It is **surgical**: it removes **only** the `DATABRICKS-WORKSHOP` block that
 # MAGIC setup added and leaves any personal instructions of your own exactly as
 # MAGIC they were. If there is no workshop block (or no personal file at all),
 # MAGIC this is a safe no-op.
@@ -34,7 +34,7 @@ import workshop
 # MAGIC %md
 # MAGIC ## Remove the workshop hint block
 # MAGIC
-# MAGIC Reads your personal instructions file, strips the `STRYKER-WORKSHOP`
+# MAGIC Reads your personal instructions file, strips the `DATABRICKS-WORKSHOP`
 # MAGIC block, and writes the rest back untouched.
 
 # COMMAND ----------
@@ -104,7 +104,7 @@ if catalog:
 
         metadata_path = os.path.join(
             config.volume_path,
-            ".stryker_workshop_cdf_metadata.json"
+            ".databricks_workshop_cdf_metadata.json"
         )
 
         import json

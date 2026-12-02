@@ -33,7 +33,7 @@ test ! -e docs/agents
 test ! -e docs/facilitators
 test ! -e generators
 test -e docs/genie/.assistant_instructions.md
-grep -q 'stryker-workshop:participant-hint-ladder' docs/genie/.assistant_instructions.md
+grep -q 'databricks-workshop:participant-hint-ladder' docs/genie/.assistant_instructions.md
 ```
 
 Review the complete staged diff and run the workshop validation relevant to the promoted changes. When both are satisfactory, create the release commit:
@@ -69,4 +69,4 @@ If the merge conflicts, preserve the participant-ready state on `main`: there mu
 
 ## Agent-Assisted Development
 
-Coding agents must follow the worktree and Git workflow documented in [AGENTS.md on the `dev` branch](https://github.com/pablordoricaw/stryker-cr-workshop-09232026/blob/dev/AGENTS.md).
+Coding agents must follow the worktree and Git workflow documented in [AGENTS.md on the `dev` branch](https://github.com/pablordoricaw/databricks-workshop-lakehouse-to-app/blob/dev/AGENTS.md).

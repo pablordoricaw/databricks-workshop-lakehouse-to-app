@@ -93,7 +93,7 @@ class Namespace:
 
     Attributes:
         identity: The raw identity the names were derived from (e.g.
-            ``current_user()``, such as ``ada@stryker.com``). Used verbatim as the app
+            ``current_user()``, such as ``ada@example.com``). Used verbatim as the app
             owner and workspace ``owner_path``.
         domain: The workshop domain (``finance`` / ``security`` / ``itsm``); a
             component of the *workspace-scoped* object names (Genie agent,
@@ -205,7 +205,7 @@ class Namespace:
         """
         return f"{catalog}.{schema}.{self.synced_table_name(base=base)}"
 
-    def app_name(self, *, prefix: str = "stryker", maxlen: int = 30) -> str:
+    def app_name(self, *, prefix: str = "workshop", maxlen: int = 30) -> str:
         """Per-participant Databricks App name (``[a-z0-9-]``, ``maxlen`` cap).
 
         ``<prefix>-<domain>-<dns-slug>-<digest>`` truncated to ``maxlen`` with

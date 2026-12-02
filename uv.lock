@@ -1461,7 +1461,7 @@ wheels = [
 ]
 
 [[package]]
-name = "stryker-workshop"
+name = "databricks-workshop"
 version = "0.1.0"
 source = { virtual = "." }
 

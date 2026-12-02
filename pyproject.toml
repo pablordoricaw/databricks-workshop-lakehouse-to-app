@@ -1,7 +1,7 @@
 [project]
-name = "stryker-workshop"
+name = "databricks-workshop"
 version = "0.1.0"
-description = "The Stryker Databricks hands-on workshop: repo skeleton and the workshop.check() validation seam."
+description = "The Databricks Lakehouse to App hands-on workshop: repo skeleton and the workshop.check() validation seam."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []

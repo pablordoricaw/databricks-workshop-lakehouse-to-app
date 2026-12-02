@@ -98,7 +98,7 @@ test ! -e docs/agents
 test ! -e docs/facilitators
 test ! -e generators
 test -e docs/genie/.assistant_instructions.md
-grep -q 'stryker-workshop:participant-hint-ladder' docs/genie/.assistant_instructions.md
+grep -q 'databricks-workshop:participant-hint-ladder' docs/genie/.assistant_instructions.md
 git commit -m "chore(release): promote dev to main"
 ```
 

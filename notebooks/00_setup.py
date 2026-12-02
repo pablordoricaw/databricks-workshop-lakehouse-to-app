@@ -48,7 +48,7 @@ import workshop
 # MAGIC
 # MAGIC | Domain     | Dataset                                        |
 # MAGIC | ---------- | ---------------------------------------------- |
-# MAGIC | `finance`  | Orthopedics finance documents + transactions   |
+# MAGIC | `finance`  | Medical-device finance documents + transactions |
 # MAGIC | `security` | Infrastructure security documents + transactions |
 # MAGIC | `itsm`     | IT-Ops incidents + transactions                |
 # MAGIC
@@ -153,7 +153,7 @@ assert result.passed, result.message
 # MAGIC filled in) into that file so Genie Code knows how to help.
 # MAGIC
 # MAGIC It is **surgical and safe**: the workshop's content is wrapped in
-# MAGIC `STRYKER-WORKSHOP` sentinels, so any personal instructions you already have
+# MAGIC `DATABRICKS-WORKSHOP` sentinels, so any personal instructions you already have
 # MAGIC are preserved untouched. Re-running it just refreshes the workshop block
 # MAGIC (e.g. if you change your domain above). Remove it any time with the teardown
 # MAGIC notebook, `notebooks/99_teardown.py`.

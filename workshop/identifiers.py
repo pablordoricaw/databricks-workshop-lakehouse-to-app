@@ -18,7 +18,7 @@ from __future__ import annotations
 def quote_identifier(identifier: str) -> str:
     """Backtick-quote one SQL identifier, escaping embedded backticks by doubling.
 
-    ``stryker-finance`` -> ``` `stryker-finance` ```; ``a`b`` -> ``` `a``b` ```.
+    ``team-finance`` -> ``` `team-finance` ```; ``a`b`` -> ``` `a``b` ```.
     """
     return "`" + identifier.replace("`", "``") + "`"
 

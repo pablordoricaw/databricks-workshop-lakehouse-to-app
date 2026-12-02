@@ -40,11 +40,11 @@ def test_never_creates_a_catalog():
 
 def test_statements_are_idempotent_and_backtick_safe():
     spark = RecordingSpark()
-    cfg = resolve_config(catalog="stryker-finance", schema="select", volume="my vol")
+    cfg = resolve_config(catalog="team-finance", schema="select", volume="my vol")
     provision(cfg, spark)
 
     for stmt in spark.executed:
         assert "IF NOT EXISTS" in stmt
     # Names with hyphens / reserved words / spaces are backtick-quoted.
-    assert "`stryker-finance`.`select`" in spark.executed[0]
-    assert "`stryker-finance`.`select`.`my vol`" in spark.executed[1]
+    assert "`team-finance`.`select`" in spark.executed[0]
+    assert "`team-finance`.`select`.`my vol`" in spark.executed[1]

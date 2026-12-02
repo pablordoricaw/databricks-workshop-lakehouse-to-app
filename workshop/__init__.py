@@ -1,4 +1,4 @@
-"""``workshop`` is the single validation seam for the Stryker Databricks workshop.
+"""``workshop`` is the single validation seam for the Databricks Lakehouse to App workshop.
 
 Participants call :func:`check` at each checkpoint to get an unambiguous
 pass/fail plus a targeted message::

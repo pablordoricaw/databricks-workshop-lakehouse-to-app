@@ -1,4 +1,4 @@
-# Stryker workshop — maintainer-owned Databricks Asset Bundle (DAB).
+# Databricks workshop: maintainer-owned Databricks Asset Bundle (DAB).
 #
 # This bundle is the *reproducibility* mechanism: it versions the workshop's
 # provided infrastructure (schema + UC Volume, created inside an existing
@@ -20,7 +20,7 @@
 # legal in Unity Catalog names.
 
 bundle:
-  name: stryker-workshop
+  name: databricks-workshop
 
 include:
   - resources/*.yml
@@ -37,7 +37,7 @@ variables:
     default: landing
   app_name:
     description: Name of the provided data app.
-    default: stryker-workshop-app
+    default: databricks-workshop-app
 
 targets:
   # Default target for maintainers validating/deploying against a dev workspace.

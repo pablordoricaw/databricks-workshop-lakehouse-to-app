@@ -82,7 +82,7 @@ print("pipeline bundle --var:")
 print(f"  --var catalog={config.catalog}   (existing, provisioned by 00_setup, never created)")
 print(f"  --var schema={config.schema}     (provisioned by 00_setup)")
 print(f"  --var volume={config.volume}")
-print(f"  --var notebooks_root=/Workspace/Users/{me}/stryker-cr-workshop/notebooks")
+print(f"  --var notebooks_root=/Workspace/Users/{me}/databricks-workshop-lakehouse-to-app/notebooks")
 print("app bundle --var:")
 print(f"  --var app_name={ns.app_name()}")
 

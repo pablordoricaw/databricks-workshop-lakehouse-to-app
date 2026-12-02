@@ -10,7 +10,7 @@ it again on cleanup.
 
 That personal file may already hold the participant's own instructions, so the
 splice must be surgical: the workshop's content is wrapped in a pair of
-``<!-- STRYKER-WORKSHOP-START -->`` / ``<!-- STRYKER-WORKSHOP-END -->``
+``<!-- DATABRICKS-WORKSHOP-START -->`` / ``<!-- DATABRICKS-WORKSHOP-END -->``
 sentinels, and every operation preserves everything outside those sentinels
 **byte-for-byte** (leading/trailing blank lines, whitespace-only files, and
 files with no final newline all round-trip unchanged). A workshop block is
@@ -42,12 +42,12 @@ import re
 
 #: Sentinels that delimit the workshop's block inside the personal file. Only the
 #: text between (and including) these markers is ever added, replaced, or removed.
-SENTINEL_START = "<!-- STRYKER-WORKSHOP-START -->"
-SENTINEL_END = "<!-- STRYKER-WORKSHOP-END -->"
+SENTINEL_START = "<!-- DATABRICKS-WORKSHOP-START -->"
+SENTINEL_END = "<!-- DATABRICKS-WORKSHOP-END -->"
 
 #: The heading prepended to the injected block so a participant reading their
 #: personal file can see where the workshop's content begins.
-HINTS_HEADER = "## Stryker Workshop Genie Code Hints"
+HINTS_HEADER = "## Databricks Workshop Genie Code Hints"
 
 #: Shown for the domain line before the participant has chosen a domain.
 _DOMAIN_UNCHOSEN = "not chosen yet, so ask me"
@@ -63,7 +63,7 @@ _LEADING_COMMENT = re.compile(r"\A\s*<!--.*?-->[ \t]*\n?", re.DOTALL)
 def _strip_leading_html_comments(text: str) -> str:
     """Drop any HTML comment(s) that precede the first real content.
 
-    The hint-ladder source opens with the ``stryker-workshop:participant-hint-ladder``
+    The hint-ladder source opens with the ``databricks-workshop:participant-hint-ladder``
     marker and a maintainer explanation comment; neither belongs in a
     participant's personal instructions. Stops at the first non-comment,
     non-blank line, so in-body anchors (``<!-- rules:start -->`` and friends) are

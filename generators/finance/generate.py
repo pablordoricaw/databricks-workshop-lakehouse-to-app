@@ -9,7 +9,7 @@
 #   "sqlglot==27.28.1",
 # ]
 # ///
-"""Generate and validate the deterministic orthopedics finance reference data."""
+"""Generate and validate the deterministic medical-device finance reference data."""
 
 from __future__ import annotations
 
@@ -240,7 +240,7 @@ class FinancePdf:
         self.variant = variant
         self.page = 0
         self.pdf.setTitle(title)
-        self.pdf.setAuthor("Synthetic Stryker Databricks Workshop")
+        self.pdf.setAuthor("Synthetic Databricks Workshop")
         self.new_page()
 
     def new_page(self) -> None:
@@ -387,13 +387,13 @@ def invoice_pdf(path: Path, index: int, rng: random.Random) -> dict[str, str]:
                 "Due date",
                 (issue + timedelta(days=[30, 45, 60, 10, 30][index])).isoformat(),
             ),
-            ("Customer PO", f"PO-STR-26-{4100 + index * 37}"),
+            ("Customer PO", f"PO-ACM-26-{4100 + index * 37}"),
             ("Currency", "USD"),
         ]
     )
     doc.heading("Bill to / delivery")
     doc.text(
-        "Stryker Orthopaedics Finance Operations, 325 Corporate Drive, Mahwah, NJ 07430. Deliver to the receiving location printed on the referenced purchase order; include lot and sterilization certificates."
+        "Acme Medical Finance Operations, 100 Example Parkway, Springfield, IL 62701. Deliver to the receiving location printed on the referenced purchase order; include lot and sterilization certificates."
     )
     lines = [
         [
@@ -434,7 +434,7 @@ def invoice_pdf(path: Path, index: int, rng: random.Random) -> dict[str, str]:
     doc.new_page()
     doc.heading("Remittance and compliance detail")
     doc.text(
-        f"Remit {dollars(total)} quoting {invoice_no}. ACH routing ending 0198; beneficiary name must match {vendor}. This document references PO-STR-26-{4100 + index * 37}, but it does not authorize new purchasing activity."
+        f"Remit {dollars(total)} quoting {invoice_no}. ACH routing ending 0198; beneficiary name must match {vendor}. This document references PO-ACM-26-{4100 + index * 37}, but it does not authorize new purchasing activity."
     )
     doc.text(
         "Each shipped component is represented as non-patient-specific, medical-device manufacturing material. Supplier certifies traceability to the listed heat or lot records and compliance with agreed quality controls."
@@ -466,7 +466,7 @@ def invoice_pdf(path: Path, index: int, rng: random.Random) -> dict[str, str]:
 
 
 def purchase_order_pdf(path: Path, index: int, rng: random.Random) -> dict[str, str]:
-    po = f"PO-STR-26-{5100 + index * 29}"
+    po = f"PO-ACM-26-{5100 + index * 29}"
     order_date = date(2026, 8, 3) + timedelta(days=index * 4)
     vendor = VENDORS[(index + 2) % len(VENDORS)]
     total = Decimal(str(24500 + index * 17300 + rng.randint(200, 1800))).quantize(MONEY)
@@ -479,7 +479,7 @@ def purchase_order_pdf(path: Path, index: int, rng: random.Random) -> dict[str, 
     )
     doc = FinancePdf(path, titles[index], colors.HexColor("#067647"), index + 1)
     doc.text(
-        "STRYKER ORTHOPAEDICS | Strategic Sourcing | This numbered document authorizes delivery subject to the commercial and quality terms below."
+        "ACME MEDICAL | Strategic Sourcing | This numbered document authorizes delivery subject to the commercial and quality terms below."
     )
     doc.kv(
         [
@@ -498,7 +498,7 @@ def purchase_order_pdf(path: Path, index: int, rng: random.Random) -> dict[str, 
             (
                 "Ship to",
                 [
-                    "Mahwah NJ",
+                    "Springfield IL",
                     "Kalamazoo MI",
                     "Flower Mound TX",
                     "Phoenix AZ",
@@ -546,7 +546,7 @@ def purchase_order_pdf(path: Path, index: int, rng: random.Random) -> dict[str, 
         "All lots require certificate of analysis, country-of-origin statement, and full material traceability. Change notification is required before modifying a validated process, source, facility, or formulation."
     )
     doc.text(
-        "Receipt at the dock does not constitute acceptance. Stryker may inspect or reject nonconforming goods. Replacement, containment, and expedited freight caused by nonconformance remain the supplier's responsibility."
+        "Receipt at the dock does not constitute acceptance. Acme Medical may inspect or reject nonconforming goods. Replacement, containment, and expedited freight caused by nonconformance remain the supplier's responsibility."
     )
     doc.heading("Commercial controls")
     doc.table(
@@ -587,7 +587,7 @@ def contract_pdf(path: Path, index: int, rng: random.Random) -> dict[str, str]:
     )
     doc = FinancePdf(path, titles[index], colors.HexColor("#7A5AF8"), index)
     doc.text(
-        f"Agreement between Stryker Orthopaedics (Supplier) and {customer} (Customer). Confidential commercial terms; no patient information is included."
+        f"Agreement between Acme Medical (Supplier) and {customer} (Customer). Confidential commercial terms; no patient information is included."
     )
     doc.kv(
         [
@@ -691,13 +691,13 @@ def statement_pdf(path: Path, index: int, rng: random.Random) -> dict[str, str]:
     )
     doc = FinancePdf(path, titles[index], colors.HexColor("#B54708"), index + 1)
     doc.text(
-        "Stryker Orthopaedics reporting segment | Unaudited synthetic management information | Amounts in USD millions except per-procedure data."
+        "Acme Medical reporting segment | Unaudited synthetic management information | Amounts in USD millions except per-procedure data."
     )
     doc.kv(
         [
             ("Reporting period", period),
             ("Period ended", end_date),
-            ("Entity", "Stryker Orthopaedics (synthetic segment)"),
+            ("Entity", "Acme Medical (synthetic segment)"),
             ("Basis", "Management reporting / unaudited"),
         ]
     )
@@ -798,7 +798,7 @@ def other_pdf(path: Path, index: int, rng: random.Random) -> dict[str, str]:
     )
     if index == 0:
         doc.text(
-            "Issued by Precision Polymer Components to Stryker Orthopaedics for returned nonconforming resin. Apply against vendor invoice INV-260881 and purchase order PO-STR-26-4027; this is a reduction, not an amount due."
+            "Issued by Precision Polymer Components to Acme Medical for returned nonconforming resin. Apply against vendor invoice INV-260881 and purchase order PO-ACM-26-4027; this is a reduction, not an amount due."
         )
         rows = [
             ["RET-UHMWPE", "Returned material / lot PP-442", "-8", dollars(amount)],
@@ -1172,7 +1172,7 @@ def write_delta_seed(rows: list[dict[str, Any]], transactional: Path) -> None:
         table,
         mode="error",
         name="finance_sales_transactions_seed",
-        description="Deterministic synthetic orthopedics sales fallback seed",
+        description="Deterministic synthetic medical-device sales fallback seed",
         configuration={"delta.enableChangeDataFeed": "true"},
     )
     normalize_delta(delta_path)

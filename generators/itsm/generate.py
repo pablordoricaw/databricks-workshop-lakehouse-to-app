@@ -28,7 +28,7 @@ ROWS = 3000
 def _pdf(path: Path, title: str, lines: list[str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     pdf = canvas.Canvas(str(path), pagesize=letter, invariant=1, pageCompression=1)
-    pdf.setTitle(title); pdf.setAuthor("Synthetic Stryker Databricks Workshop")
+    pdf.setTitle(title); pdf.setAuthor("Synthetic Databricks Workshop")
     pdf.setFont("Helvetica-Bold", 17); pdf.drawString(48, 744, title)
     pdf.setFont("Helvetica", 10); y = 710
     for line in lines:

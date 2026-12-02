@@ -300,7 +300,7 @@ def ensure_txn_cdf_source(
         }
         metadata_path = os.path.join(
             config.volume_path,
-            ".stryker_workshop_cdf_metadata.json"
+            ".databricks_workshop_cdf_metadata.json"
         )
         os.makedirs(os.path.dirname(metadata_path), exist_ok=True)
         with open(metadata_path, "w") as f:

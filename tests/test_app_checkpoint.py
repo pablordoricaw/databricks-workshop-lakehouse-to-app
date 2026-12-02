@@ -20,7 +20,7 @@ from workshop.checkpoints.app import (
 
 CATALOG = "team-catalog"
 SCHEMA = "finance data"  # a space in the schema name exercises quoting
-APP = "stryker-finance-ada-lovelace"
+APP = "workshop-finance-ada-lovelace"
 # The synced table lives in the participant's OWN existing catalog/schema (no
 # Lakebase catalog is created/registered), with a per-participant table name.
 SYNCED = f"{CATALOG}.{SCHEMA}.gold_contract_performance_served_ada"

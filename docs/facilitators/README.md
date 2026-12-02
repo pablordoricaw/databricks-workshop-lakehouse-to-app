@@ -1,6 +1,6 @@
 # Facilitator pre-workshop checklist
 
-Operational prep for whoever runs the Stryker hands-on workshop. Work through this
+Operational prep for whoever runs the hands-on workshop. Work through this
 before the session and resolve every unchecked item (or confirm its fallback). This
 file is maintainer-only: it lives on `dev` and the release promotion strips
 `docs/facilitators/` from the participant `main` branch, so it may reference internal
@@ -8,7 +8,7 @@ and event-specific details.
 
 The workshop runs across two kinds of environment:
 
-- **Stryker team workspaces**: shared workspaces where features are guaranteed on.
+- **Customer team workspaces**: shared workspaces where features are guaranteed on.
 - **Databricks Free Edition**: per-participant self-signup accounts, used where no team
   workspace seat is available.
 
@@ -35,12 +35,12 @@ The workshop runs across two kinds of environment:
 ## Capacity and quotas
 
 - [ ] **Confirm the final roster and per-workspace headcount.** ~30 participants total across
-  the Finance, Security, and ITSM tracks plus the IT AI LATAM team. Count heads per team
+  the Finance, Security, and ITSM tracks plus any additional teams. Count heads per team
   workspace so no single shared workspace is overloaded, and record the numbers.
   - **Fallback:** if the roster is not final, chase the organizer before day-of; plan with
     ~10 participants per team workspace as a placeholder.
 
-- [ ] **Decide where the IT AI LATAM team runs.** Either join a Stryker team workspace (fine
+- [ ] **Decide where any team without its own workspace runs.** Either join a customer team workspace (fine
   when that workspace's total stays roughly at or below 15 heads) or use Free Edition
   self-signup (see [Participant access and onboarding](#participant-access-and-onboarding)).
   - **Fallback:** Free Edition is always available and needs no seat allocation.
@@ -92,7 +92,7 @@ The workshop runs across two kinds of environment:
 
 ### Open questions for the maintainer
 
-- Confirm the IT AI LATAM team assignment (dedicated workspace vs Free Edition) and final head count.
+- Confirm the workspace assignment for any team without its own workspace (shared team workspace vs Free Edition) and final head count.
 - On Free Edition specifically, confirm `databricks-claude-sonnet-4-6` appears in the Serving
   endpoints list (the docs note "certain models not available" on Free Edition without
   enumerating them). If absent, choose the alternative endpoint ahead of time.
@@ -177,7 +177,7 @@ The workshop runs across two kinds of environment:
   <https://www.databricks.com/learn/free-edition>: one personal account per participant, one
   workspace each.
   - **Fallback:** if a participant's signup is blocked (for example a corporate-email
-    restriction), add them to a Stryker team workspace instead.
+    restriction), add them to a customer team workspace instead.
 
 > [!NOTE]
 > Free Edition constraints to communicate up front: one Lakebase project, up to 3 apps with a
@@ -186,7 +186,7 @@ The workshop runs across two kinds of environment:
 > expect throttling under load.
 
 - [ ] **Confirm the GitHub-to-Databricks path for the fork and Git folder.** Participants fork
-  <https://github.com/pablordoricaw/stryker-cr-workshop-09232026> and clone the fork into a
+  <https://github.com/pablordoricaw/databricks-workshop-lakehouse-to-app> and clone the fork into a
   workspace Git folder. The **Databricks GitHub App** is the recommended link method
   ([docs](https://learn.microsoft.com/en-us/azure/databricks/repos/get-access-tokens-from-git-provider#databricks-github-app-recommended));
   a personal access token also works.

@@ -1,4 +1,4 @@
-# Stryker Databricks Workshop
+# Databricks Workshop: Lakehouse to App
 
 ![Platform: Databricks](https://img.shields.io/badge/Platform-Databricks-FF3621?logo=databricks&logoColor=white)
 ![Lakeflow](https://img.shields.io/badge/Lakeflow-1B3139?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAIVBMVEX%2F%2F%2F%2F8w778wbz%2Bwr38wb36v7r7wLv%2FYEb%2FYUj%2FYEf%2FX0ZHYPIGAAAAAXRSTlMAQObYZgAAAAFvck5UAc%2Bid5oAAABuSURBVCjPrZFJDsAgDAPDkgby%2FweXUIKEoad2DlwGY0sQ%2FUqIAxQxDeKbSPkgmNtxoWDj9NhMcsgGGoYRUgxpu1HUjsx9IJQoo9BuSjPB8PJaZ2RFjKK95YA16QNcUDeYFA9sT4qv2LrE%2Bfz3CzeqUAS0Uz86oQAAAABJRU5ErkJggg%3D%3D)
@@ -8,7 +8,7 @@
 ![Genie Agents](https://img.shields.io/badge/Genie_Agents-1B3139?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAElBMVEX%2F%2F%2F%2F%2FXkX%2FX0b%2FYEf6v7r9wbybda%2B9AAAAAXRSTlMAQObYZgAAAF5JREFUKM%2FNkFEOgDAIQ6HA%2Fa8soC4Y2TL%2F7A%2FkdSsEop%2BIJxzSO4C0DjsXcB%2BF2ZCrqvZbFa6pu7FheGsupSxWPyTK15UPw8KogyP%2BTHnyusCbr24b6o%2Fo4i9RuzoAg%2BABjmebNh0AAAAASUVORK5CYII%3D)
 ![Databricks Apps](https://img.shields.io/badge/Databricks_Apps-1B3139?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAJFBMVEX%2F%2F%2F%2F6wLv8wr3%2FYUf%2FX0b%2FYEf9wr38w77%2FYEb8wLv7v7v6v7pOiGY7AAAAAXRSTlMAQObYZgAAAAFvck5UAc%2Bid5oAAABlSURBVCjPrZBLDsAgCAXRgqi9%2F30LD9PWhUmbOKsXJ8iHaCsJZEsHOyJvUdRSFXtdiVUFfxLFCREM0VQ152aJKxDaztOxNzAL9jEwX%2BlDMEQN4SvdAluFSL%2FF9NW6eZS4OMHmc1y1jQRhKCPTFwAAAABJRU5ErkJggg%3D%3D)
 
-A ~4-hour, self-paced, hands-on workshop where you build the **same end-to-end data project** on **your team's domain dataset**, **entirely in the Databricks Workspace UI with no local setup required**. You pick one domain: Finance (Orthopedics), Security (infrastructure), or ITSM (IT-Ops). All of the workshop data is synthetically generated. You'll work through guided starter notebooks with `# TODO`s, validated at each checkpoint with `workshop.check()`, and get contextual help from **Genie Code** as you go.
+A ~4-hour, self-paced, hands-on workshop where you build the **same end-to-end data project** on **your team's domain dataset**, **entirely in the Databricks Workspace UI with no local setup required**. You pick one domain: Finance (medical devices), Security (infrastructure), or ITSM (IT-Ops). All of the workshop data is synthetically generated. You'll work through guided starter notebooks with `# TODO`s, validated at each checkpoint with `workshop.check()`, and get contextual help from **Genie Code** as you go.
 
 ## Workshop Architecture
 
@@ -33,7 +33,7 @@ The diagram traces the full path you'll build. You start by ingesting two kinds 
 
 ## What you'll build in the workshop
 
-You build for **one domain** of your choice: Finance (Orthopedics), Security (infrastructure), or ITSM (IT-Ops). You don't build for all three. Whichever domain you pick, you build the same medallion architecture:
+You build for **one domain** of your choice: Finance (medical devices), Security (infrastructure), or ITSM (IT-Ops). You don't build for all three. Whichever domain you pick, you build the same medallion architecture:
 
 1. **Set up** your workspace schema and UC Volume (you bring an existing catalog; no catalog-creation privilege needed).
 2. **Bronze layer**: ingest PDFs (documents) and a transactional seed dataset.
@@ -72,7 +72,7 @@ stretch/add_your_own        Extend metric views and Genie questions
 ### Repository layout
 
 ```
-stryker-cr-workshop-09232026/
+databricks-workshop-lakehouse-to-app/
 ├── notebooks/
 │   ├── 00_setup.py              Setup: configure domain and provision schema/volume
 │   ├── 01_bronze_docs.py        Bronze layer for documents
@@ -126,7 +126,7 @@ Pick **one** of the two paths below. Both land the same files in your Databricks
 
 1. **Fork** this repository to your own GitHub account (top-right **Fork** button on GitHub).
 2. In Databricks, open the sidebar and go to **Workspace → (your home) → Create → Git folder** (also called a *Repo*).
-3. Paste the **HTTPS URL of your fork** (e.g., `https://github.com/<you>/stryker-cr-workshop-09232026`), pick the default branch, and click **Create Git folder**.
+3. Paste the **HTTPS URL of your fork** (e.g., `https://github.com/<you>/databricks-workshop-lakehouse-to-app`), pick the default branch, and click **Create Git folder**.
 4. Open the newly cloned folder in the Workspace.
 
 > [!TIP]
@@ -232,7 +232,7 @@ Suppose you're stuck on building a bronze documents table (`01_bronze_docs`). He
 
 ### Free-Edition fallback
 
-Genie Code is guaranteed on Stryker workspaces but may be unavailable on Databricks Free Edition. If you can't reach Genie Code, the hint ladder degrades to **read the solution directly**:
+Genie Code is guaranteed on enterprise Databricks workspaces but may be unavailable on Databricks Free Edition. If you can't reach Genie Code, the hint ladder degrades to **read the solution directly**:
 
 1. Open `solutions/<domain>/<module>.py` for your domain and current checkpoint.
 2. Start with the notebook's collapsible **💡 Hint** cells first; the gated solution is the last resort.
@@ -250,7 +250,7 @@ Start at [`docs/stretch/README.md`](docs/stretch/README.md); the starters live i
 
 ## Workshop releases
 
-Workshop releases on `main` are identified by annotated [Semantic Version](https://semver.org/) tags (see [GitHub releases](https://github.com/pablordoricaw/stryker-cr-workshop-09232026/releases)). Use these to pin to a stable workshop version in your fork or for reproducible deployments.
+Workshop releases on `main` are identified by annotated [Semantic Version](https://semver.org/) tags (see [GitHub releases](https://github.com/pablordoricaw/databricks-workshop-lakehouse-to-app/releases)). Use these to pin to a stable workshop version in your fork or for reproducible deployments.
 
 Here is how SemVer translates to this workshop:
 

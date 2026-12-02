@@ -71,7 +71,7 @@ config = workshop.resolve_config(
 ns = workshop.namespace(me, domain=config.domain)
 
 bundle_root = os.path.join(_root, "solutions", "finance", "stretch", "package_as_dab_bundle")
-notebooks_root = f"/Workspace/Users/{me}/stryker-cr-workshop/notebooks"
+notebooks_root = f"/Workspace/Users/{me}/databricks-workshop-lakehouse-to-app/notebooks"
 
 print(f"Example bundle set : {bundle_root}")
 print("pipeline --var:")
@@ -111,7 +111,7 @@ print(f"  app_name={ns.app_name()}")
 # MAGIC CATALOG=your_existing_catalog; SCHEMA=workshop_you; APPNAME=your_app_name; PROFILE=your-profile
 # MAGIC
 # MAGIC (cd pipeline && databricks bundle deploy --var catalog="$CATALOG" --var schema="$SCHEMA" \
-# MAGIC     --var notebooks_root=/Workspace/Users/you/stryker-cr-workshop/notebooks --profile "$PROFILE" \
+# MAGIC     --var notebooks_root=/Workspace/Users/you/databricks-workshop-lakehouse-to-app/notebooks --profile "$PROFILE" \
 # MAGIC   && databricks bundle run medallion_build --profile "$PROFILE")
 # MAGIC
 # MAGIC # (create the Genie agent [06] and Lakebase synced table [07] out-of-band,
